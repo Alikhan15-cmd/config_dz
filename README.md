@@ -12,7 +12,7 @@ python3 src/main.py -i examples/laboratory.cfg > result.xml
 python3 -m unittest discover -s tests -v
 ```
 
-В Windows можно выполнить `run.bat examples\web_service.cfg`, в Unix — `./run.sh examples/web_service.cfg`.
+В Windows можно открыть `run.bat` двойным щелчком: он преобразует пример `examples\web_service.cfg` и оставит окно открытым до нажатия клавиши. Свой файл можно перетащить на `run.bat` или передать путь аргументом: `run.bat examples\laboratory.cfg`. В Unix — `./run.sh examples/web_service.cfg`.
 
 ## Поддерживаемый синтаксис
 
