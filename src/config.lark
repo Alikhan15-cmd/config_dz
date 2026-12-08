@@ -1,0 +1,24 @@
+// Grammar for the educational configuration language, variant 1.
+start: declaration* dictionary
+
+declaration: "var" NAME "=" value
+
+?value: NUMBER        -> number
+      | STRING        -> string
+      | dictionary
+      | "#(" NAME ")" -> reference
+
+dictionary: "table" "(" "[" [entry ("," entry)* [","]] "]" ")"
+entry: NAME "=" value
+
+NUMBER: /[+-]?\d+\.\d+/
+STRING: /@"[^"\n]*"/
+NAME: /[_a-zA-Z]+/
+
+LINE_COMMENT: /\*>[^\n]*/
+BLOCK_COMMENT: /\{[^}]*\}/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT

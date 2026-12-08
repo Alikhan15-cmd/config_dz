@@ -4,15 +4,40 @@
 
 ## Запуск
 
-Требуется Python 3.10+ без сторонних библиотек.
+Требуется Python 3.10+ и библиотека Lark. Правила языка записаны отдельно в `src/config.lark`; `src/config_converter.py` загружает эту грамматику, разбирает текст библиотекой Lark, вычисляет константы и формирует XML.
 
-```bash
-python3 src/main.py --input examples/web_service.cfg
-python3 src/main.py -i examples/laboratory.cfg > result.xml
-python3 -m unittest discover -s tests -v
+Подготовка в Windows PowerShell (один раз):
+
+```powershell
+cd "C:\Users\Asus\Desktop\конфиг дз"
+$python = "$env:USERPROFILE\AppData\Local\Programs\Python\Python312\python.exe"
+& $python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-В Windows можно открыть `run.bat` двойным щелчком: он преобразует пример `examples\web_service.cfg` и оставит окно открытым до нажатия клавиши. Свой файл можно перетащить на `run.bat` или передать путь аргументом: `run.bat examples\laboratory.cfg`. В Unix — `./run.sh examples/web_service.cfg`.
+Если Python установлен в другом месте, измените значение `$python`. При работе через локальный прокси к команде `pip install` можно добавить `--proxy http://127.0.0.1:10809`.
+
+Запуск в Windows:
+
+```powershell
+.\run.bat
+.\run.bat .\examples\laboratory.cfg
+.\.venv\Scripts\python.exe .\src\main.py --input .\examples\web_service.cfg
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Без аргумента `run.bat` использует пример веб-сервиса и ждёт нажатия клавиши после вывода. Путь к своему файлу можно передать аргументом или перетащить файл на `run.bat`.
+
+Подготовка и запуск в Linux/macOS:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+./run.sh examples/web_service.cfg
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Для сохранения XML в файл: `.venv/bin/python src/main.py -i examples/laboratory.cfg > result.xml` (в Windows используйте `.\.venv\Scripts\python.exe` и PowerShell `Set-Content -Encoding utf8`).
 
 ## Поддерживаемый синтаксис
 
@@ -27,7 +52,9 @@ python3 -m unittest discover -s tests -v
 
 ## Структура репозитория
 
-- `src/config_converter.py` — токенизация, разбор и преобразование в XML.
+- `src/config_converter.py` — вызов Lark, обработка констант и преобразование в XML.
+- `src/config.lark` — формальная грамматика языка для Lark.
+- `requirements.txt` — зависимость Lark.
 - `src/main.py` — интерфейс командной строки.
 - `tests/` — автоматические тесты.
 - `examples/` — два примера конфигураций.
